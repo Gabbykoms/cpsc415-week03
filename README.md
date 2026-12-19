@@ -47,7 +47,7 @@ See [CHECKS.md](CHECKS.md) and [captured runs](results/) for details.
 
 ## Spec review
 
-I (Gabriel Koomson) approved the intent, spec, and implementation plan. **Correction:** the spec's Model decision originally gave no alternative. I added a frontier model as the alternative I rejected, because a four-way classification does not need one and it would cost far more per call. I kept strict parsing as written (see below for why). Team-wide conventions have not yet been supplied; `CLAUDE.md` records the conventions I used for this lab.
+I (Gabriel Koomson) approved the intent, spec, and implementation plan. **Correction:** the spec's Model decision originally gave no alternative. I added a frontier model as the alternative I rejected, because a four-way classification does not need one and it would cost far more per call. I kept strict parsing as written (see below for why). `CLAUDE.md` records my team's (fitlab) conventions.
 
 ## One line explained
 
@@ -61,4 +61,4 @@ The spec insists on strict parsing instead of stripping Markdown fences or surro
 
 ## Submission
 
-Submit the repository URL and `week03-submitted` tag on Moodle after reviewing the results and outstanding requirements. A local-model comparison was not performed. Template files for later artifact-chain stages are not completed or required for this lab.
+Submit the repository URL and `week03-submitted` tag on Moodle after reviewing the results. A local-model comparison was not performed. Template files for later artifact-chain stages are not completed or required for this lab.

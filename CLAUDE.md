@@ -10,10 +10,11 @@ python3 eval.py
 ```
 
 ## Conventions
-- Python standard library only; snake_case Python names and lowercase filenames.
-- Default model: `minimax/minimax-m3`; comparison: `xiaomi/mimo-v2.6-flash`.
+Team: **fitlab**.
+- Language: Python or JavaScript. This lab uses Python, standard library only.
+- Default model: Claude Opus 5.5 for coding sessions. The classifier itself calls the cheap hosted models chosen in `spec.md` (`minimax/minimax-m3` by default, compared with `xiaomi/mimo-v2.6-flash`).
+- File naming: readable, descriptive names; in Python, snake_case names and lowercase filenames.
 - Cases live in `cases.json`; observations in `CHECKS.md`; captured runs in `results/`.
-- These are Gabriel's lab conventions; team-wide conventions have not been supplied.
 
 ## Working rules
 - This is the Week 3 introductory lab. Stages assigned: intent and spec.

@@ -23,8 +23,3 @@ MiniMax treated the duplicate charge as urgent, while Xiaomi matched the expecte
 ## Local verification
 
 Standard-library checks passed for valid JSON, malformed replies, fenced JSON, surrounding prose, missing fields, invalid category/urgency types, blank reasons, duplicate keys, and CLI argument errors. A mocked API response verified that invalid billed replies retain usage. A mocked five-case run verified that the runner continues after an invalid reply and includes its usage in totals. `git diff --check` passed.
-
-## Outstanding lab requirements
-
-- Team-wide conventions have not been supplied; `CLAUDE.md` documents the conventions used for this lab.
-- Gabriel should personally review and be able to explain the code line described in the README.
