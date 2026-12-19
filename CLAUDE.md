@@ -27,4 +27,4 @@ python3 eval.py
 ## Common mistakes
 - Do not strip fences or prose to make invalid model output pass strict parsing.
 - Do not lose usage counts when a billed reply fails validation.
-- Do not claim a student spec correction was made: Gabriel approved it unchanged.
+- Gabriel's spec correction is the Model decision's rejected alternative (frontier model); do not describe the spec as unchanged.

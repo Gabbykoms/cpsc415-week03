@@ -47,15 +47,17 @@ See [CHECKS.md](CHECKS.md) and [captured runs](results/) for details.
 
 ## Spec review
 
-Gabriel Koomson approved the intent, spec, and implementation plan. He explicitly chose to keep strict parsing and the rest of the spec unchanged. **No student correction was made, so that lab requirement remains unmet.** Team-wide conventions have not yet been supplied; `CLAUDE.md` records the conventions used for this lab.
+Gabriel Koomson approved the intent, spec, and implementation plan. **Correction:** the spec's Model decision originally gave no alternative. Gabriel added a frontier model as the rejected alternative, because a four-way classification does not need one and it would cost far more per call. He kept strict parsing as written (see below for why). Team-wide conventions have not yet been supplied; `CLAUDE.md` records the conventions used for this lab.
 
 ## One line explained
 
 ```python
-ok = result['category'] in case['categories'] and result['urgency'] in case['urgencies']
+result = parse_reply(reply.get('content'))
 ```
 
-This line in `eval.py` passes a structurally valid response only when both its category and urgency belong to the case's accepted answers. The ambiguous case has two accepted categories, so either can pass. JSON is extracted from `choices[0].message.content` in `classifier.py` and parsed before this comparison.
+This line in `classifier.py` pulls the JSON out of the model's reply. The line before it selects `data['choices'][0]['message']`, the first (and only) choice in the API response. `reply.get('content')` takes that message's text, and `parse_reply` runs `json.loads` on the entire string. It then rejects anything that is not an object with exactly `category`, `urgency`, and `reason` and allowed values.
+
+The spec insists on strict parsing instead of stripping Markdown fences or surrounding prose because the output format is part of what the eval measures. A production system might repair the reply, but repairing it here would let a model that ignores "return only JSON" pass anyway. The comparison could then no longer tell which models actually follow the contract. Strict parsing is what exposed `xiaomi/mimo-v2.6-flash`'s sales-case reply as a real failure rather than hiding it.
 
 ## Submission
 

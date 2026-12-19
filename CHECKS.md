@@ -26,6 +26,5 @@ Standard-library checks passed for valid JSON, malformed replies, fenced JSON, s
 
 ## Outstanding lab requirements
 
-- Gabriel approved the spec unchanged; no student correction was made. This requirement remains unmet and is not represented as complete.
 - Team-wide conventions have not been supplied; `CLAUDE.md` documents the conventions used for this lab.
 - Gabriel should personally review and be able to explain the code line described in the README.
