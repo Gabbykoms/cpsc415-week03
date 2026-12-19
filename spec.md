@@ -10,7 +10,7 @@ Implements [intent/classifier.md](intent/classifier.md), approved by Gabriel Koo
 ### Classifier with evaluation runner
 - **What it does:** Classifies one support message and evaluates the shared classification function against five fixed cases.
 - **Language:** Python. **Why:** Continues the Week 2 client and includes HTTP and JSON support in the standard library. Java was considered but would need a JSON library or a custom parser.
-- **Model:** Default `minimax/minimax-m3`, compared with `xiaomi/mimo-v2.6-flash`. **Why:** These are the lab's specified models, approved in the intent. Change only the model between runs; record measured differences in `CHECKS.md` without declaring a winner beforehand.
+- **Model:** Default `minimax/minimax-m3`, compared with `xiaomi/mimo-v2.6-flash`. **Why:** These are the lab's specified models, approved in the intent, and both are inexpensive. A frontier model (a flagship Claude or GPT model) was considered and rejected: choosing from four categories and three urgencies does not need its reasoning ability, and it costs far more per call, which works against this spec's small per-comparison budget. Change only the model between runs; record measured differences in `CHECKS.md` without declaring a winner beforehand.
 - **Interfaces:** `python3 classifier.py "message"` accepts one quoted message. Success prints one JSON object to stdout and exits 0. `python3 eval.py` reads `cases.json`, calls the same classification function for each case, and reports results.
 - **Configuration:** Require `OPENROUTER_API_KEY`. Default `CHAT_BASE_URL` to `https://openrouter.ai/api/v1` and `CHAT_MODEL` to `minimax/minimax-m3`, with environment overrides. Call `/chat/completions` under the base URL. Use a 60-second timeout and an initial output limit of 2,048 tokens. If settings change, document them and rerun both models with identical settings.
 - **Dependencies:** Python standard library only (`json`, `urllib.request`, `argparse`, and `os`).
@@ -47,5 +47,5 @@ One classification is one hosted call; a complete two-model comparison is ten ca
 Interactive chat, web UI, automatic customer replies, production routing, conversation history, automatic retries, and a required local-model run. The lab does not require `plan.md`, branches, pull requests, or separate automated unit tests; the five-case evaluation is required.
 
 ## Review
-- **Student correction and reason:** Gabriel chose to keep the spec unchanged, including strict parsing. The lab requirement for a student correction remains unmet.
+- **Student correction and reason:** Gabriel corrected the Model decision, which named no alternative. It now names a frontier model as the rejected alternative and explains why: the task is a simple classification and the budget is small. Strict parsing and the rest of the spec were kept as written.
 - **Approved by:** Gabriel Koomson, October 5, 2026.
