@@ -32,7 +32,7 @@ The evaluation exits 0 for all passing cases, 1 for case failures, and 2 for set
 | Upgrade with locked premium features | billing or technical | medium | Accept either reasonable interpretation |
 | Beautiful autumn leaves | unknown | low | Avoid inventing a support category |
 
-The exact messages are in [cases.json](cases.json). Gabriel reviewed and accepted the proposed cases unchanged.
+The exact messages are in [cases.json](cases.json). I reviewed and accepted the proposed cases unchanged.
 
 ## Model comparison
 
@@ -47,7 +47,7 @@ See [CHECKS.md](CHECKS.md) and [captured runs](results/) for details.
 
 ## Spec review
 
-Gabriel Koomson approved the intent, spec, and implementation plan. **Correction:** the spec's Model decision originally gave no alternative. Gabriel added a frontier model as the rejected alternative, because a four-way classification does not need one and it would cost far more per call. He kept strict parsing as written (see below for why). Team-wide conventions have not yet been supplied; `CLAUDE.md` records the conventions used for this lab.
+I (Gabriel Koomson) approved the intent, spec, and implementation plan. **Correction:** the spec's Model decision originally gave no alternative. I added a frontier model as the alternative I rejected, because a four-way classification does not need one and it would cost far more per call. I kept strict parsing as written (see below for why). Team-wide conventions have not yet been supplied; `CLAUDE.md` records the conventions I used for this lab.
 
 ## One line explained
 

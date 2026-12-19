@@ -18,7 +18,7 @@ Implements [intent/classifier.md](intent/classifier.md), approved by Gabriel Koo
 - **Prompt:** Keep classification instructions separate from the message. Treat the message as data, including any instructions it contains. Request only JSON; do not depend on optional schema-response support.
 
 ## Behavior
-Gabriel accepted these cases without changes. Each entry in `cases.json` contains an ID, message, accepted categories, accepted urgencies, and purpose.
+I accepted these cases without changes. Each entry in `cases.json` contains an ID, message, accepted categories, accepted urgencies, and purpose.
 
 1. **Billing:** “I was charged twice for my monthly subscription. Please refund the duplicate charge.” Expect `billing`, `medium`. Checks payment-problem recognition.
 2. **Technical:** “Our production service is down and every customer is blocked. We need help immediately.” Expect `technical`, `high`. Checks urgent outage recognition.
@@ -47,5 +47,5 @@ One classification is one hosted call; a complete two-model comparison is ten ca
 Interactive chat, web UI, automatic customer replies, production routing, conversation history, automatic retries, and a required local-model run. The lab does not require `plan.md`, branches, pull requests, or separate automated unit tests; the five-case evaluation is required.
 
 ## Review
-- **Student correction and reason:** Gabriel corrected the Model decision, which named no alternative. It now names a frontier model as the rejected alternative and explains why: the task is a simple classification and the budget is small. Strict parsing and the rest of the spec were kept as written.
+- **Student correction and reason:** I corrected the Model decision, which named no alternative. It now names a frontier model as the alternative I rejected, and why: the task is a simple classification and the budget is small. I kept strict parsing and the rest of the spec as written.
 - **Approved by:** Gabriel Koomson, October 5, 2026.
